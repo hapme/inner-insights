@@ -1,0 +1,40 @@
+# Public source allowlist: local corpora and project history documents stay private.
+/*
+!/.gitignore
+!/.dockerignore
+!/.env.example
+!/README.md
+!/pyproject.toml
+!/uv.lock
+!/compose.yaml
+!/Dockerfile
+!/semantic_search.py
+!/rrf_search.py
+!/bm25_search.py
+!/stage_logging.py
+!/ingest_embeddings.py
+!/inner_insights/
+!/tests/
+!/examples/
+!/scripts/
+
+# No source texts, catalogues, credentials, caches, logs or database material.
+**/__pycache__/
+**/*.pyc
+**/.env
+**/.env.*
+!/.env.example
+**/*.pdf
+**/*.epub
+**/*.azw3
+**/*.sqlite*
+**/*.dump
+**/*.log
+**/data/
+**/backups/
+**/output/
+**/logs/
+**/.venv/
+
+# Legacy extraction tests depend on an intentionally private corpus-specific parser.
+/tests/test_chunk_books.py

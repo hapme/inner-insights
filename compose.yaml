@@ -1,0 +1,60 @@
+services:
+  postgres:
+    image: paradedb/paradedb:0.26.8-pg17@sha256:de0f0e0a7552b86843d4f759ca1702e93e05c4c7f7971621d234c76e7d137977
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${PGDATABASE:-inner_insights}
+      POSTGRES_USER: ${PGUSER:-inner_insights}
+      POSTGRES_PASSWORD: ${PGPASSWORD:?Set PGPASSWORD in .env}
+    ports:
+    - 127.0.0.1:5432:5432
+    volumes:
+    - postgres_data:/var/lib/postgresql/data
+    shm_size: 512mb
+    command:
+    - postgres
+    - -c
+    - shared_preload_libraries=pg_search,pg_cron,pg_stat_statements
+    - -c
+    - cron.database_name=postgres
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  web:
+    profiles: [web]
+    build: .
+    image: inner-insights:local
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      PGHOST: postgres
+      PGPORT: '5432'
+      HF_HOME: /model-cache
+      HF_HUB_OFFLINE: '1'
+      INNER_INSIGHTS_DEVICE: cuda
+    ports:
+    - 127.0.0.1:8000:8000
+    volumes:
+    - type: bind
+      source: ${INNER_INSIGHTS_MODEL_CACHE:-${USERPROFILE:-${HOME}}/.cache/huggingface}
+      target: /model-cache
+      read_only: true
+      bind:
+        create_host_path: false
+    deploy:
+      resources:
+        reservations:
+          devices:
+          - driver: nvidia
+            count: 1
+            capabilities: [gpu]
+volumes:
+  postgres_data:
+    name: ${PGDATA_VOLUME:-inner_insights_data}

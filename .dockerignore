@@ -1,0 +1,15 @@
+# An allowlist prevents source PDFs, credentials, dumps and output from even
+# entering the application build context.
+**
+!Dockerfile
+!.dockerignore
+!pyproject.toml
+!uv.lock
+!semantic_search.py
+!rrf_search.py
+!stage_logging.py
+!ingest_embeddings.py
+!inner_insights/
+!inner_insights/**
+**/__pycache__/**
+**/*.pyc

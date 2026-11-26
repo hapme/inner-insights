@@ -1,0 +1,14 @@
+{
+  "documents": [
+    {
+      "id": "your-stable-document-id",
+      "author": "Your chosen author",
+      "title": "Your chosen work",
+      "path": "books/your-book.html",
+      "format": "html",
+      "source_url": "https://example.org/edition-information",
+      "download_url": "https://example.org/permitted-download.html",
+      "rights": "Record the exact edition, translator, jurisdiction and permission here"
+    }
+  ]
+}

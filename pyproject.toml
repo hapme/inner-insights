@@ -1,0 +1,29 @@
+[project]
+name = "inner-insights"
+version = "0.2.0"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "fastapi>=0.165.0",
+    "pgvector>=0.5.1",
+    "psycopg[binary,pool]>=3.3.9",
+    "pymupdf>=2.1",
+    "python-dotenv>=1.2.4",
+    "sentence-transformers>=6.3.0",
+    "torch==2.11.0+cu128",
+    "transformers>=5.23.0",
+    "uvicorn>=0.54.0",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch" }
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+]
